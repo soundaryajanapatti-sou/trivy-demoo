@@ -1,13 +1,19 @@
-name : trivy security sacn
-on: [push,pull_request]
+name: Trivy Security Scan
+on: [push, pull_request]
 
 jobs:
-checkout@v4:
-runs-on:ubuntu latest
-steps:
--uses:action/checkout@v4
+  checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-- name: Trivy Scan
+  scan:
+    needs: checkout
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        
+      - name: Trivy Scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
@@ -36,3 +42,4 @@ steps:
         with:
           name: Security-Report
           path: trivy-report.json
+
